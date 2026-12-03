@@ -1,0 +1,10 @@
+flask
+Werkzeug
+requests
+gunicorn
+uvicorn
+langchain-huggingface
+langchain-community
+langchain-openai
+sentence-transformers
+faiss-cpu
