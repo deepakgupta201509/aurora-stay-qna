@@ -17,10 +17,15 @@ ENV HF_HOME=/app/huggingface
 # Download the model at build time
 RUN python -c "\
 from langchain_huggingface import HuggingFaceEmbeddings; \
+from langchain_community.cross_encoders import HuggingFaceCrossEncoder; \
 HuggingFaceEmbeddings( \
     model_name='HarishMaths/Hotel-Policy-Embedding', \
     model_kwargs={'device': 'cpu'}, \
     encode_kwargs={'normalize_embeddings': True} \
+); \
+HuggingFaceCrossEncoder( \
+    model_name='BAAI/bge-reranker-base', \
+    model_kwargs={'device': 'cpu'} \
 )"
 
 # Force offline mode at runtime so it uses the cached model
