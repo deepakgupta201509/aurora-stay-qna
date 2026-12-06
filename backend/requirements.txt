@@ -4,6 +4,7 @@ requests
 gunicorn
 uvicorn
 langchain-huggingface
+langchain-classic
 langchain-community
 langchain-openai
 sentence-transformers
