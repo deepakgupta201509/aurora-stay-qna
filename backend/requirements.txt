@@ -8,3 +8,4 @@ langchain-community
 langchain-openai
 sentence-transformers
 faiss-cpu
+rank_bm25
