@@ -36,8 +36,14 @@ with st.sidebar:
         step=64,
     )
 
+
 st.title("Aurora Stays")
 st.write("Ask an internal question about AuroraStay hotel policies.")
+response_type = st.radio(
+    "Response mode",
+    ["Answer only", "Answer + Relevant Chunks"],
+    horizontal=True
+)  
 query = st.text_input(
     "Your question",
     placeholder="e.g., What is the pet fee at ASH-MIA Brickell?",
@@ -47,6 +53,11 @@ if st.button("Submit", type="primary"):
     if not query.strip():
         st.warning("Please enter a question.")
     else:
+        if response_type == "Answer only":
+            endpoint = "/v1/answer"
+        else:
+            endpoint = "/v1/answer_with_relevant_chunks"
+
         payload = {
             "query": query,
             "k": k,
@@ -57,18 +68,22 @@ if st.button("Submit", type="primary"):
         try:
             with st.spinner("Checking the policy documents..."):
                 response = requests.post(
-                    f"{BACKEND_URL}/v1/answer_with_relevant_chunks",
+                    f"{BACKEND_URL}{endpoint}",
                     json=payload,
                     timeout=120,
                 )
             if response.ok:
                 result = response.json()
-                st.subheader("Answer")
-                st.write(result["answer"])
-                st.subheader("Supporting policy sources")
-                for index, chunk in enumerate(result["relevant_chunks"], start=1):
-                    with st.expander(f"Source chunk {index}"):
-                        st.write(chunk)
+                if response_type == "Answer only":
+                    st.subheader("Answer")
+                    st.write(result["answer"])
+                else:
+                    st.subheader("Answer")
+                    st.write(result["answer"])
+                    st.subheader("Supporting policy sources")
+                    for index, chunk in enumerate(result["relevant_chunks"], start=1):
+                        with st.expander(f"Source chunk {index}"):
+                            st.write(chunk)
             else:
                 st.error(
                     f"The RAG API returned HTTP {response.status_code}: "
