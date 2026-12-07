@@ -1,5 +1,6 @@
 
 from langchain_openai import ChatOpenAI
+from langchain_classic.retrievers import EnsembleRetriever
 import os
 
 # ChatOpenAI generates answers; os reads API credentials from deployment environment variables.
