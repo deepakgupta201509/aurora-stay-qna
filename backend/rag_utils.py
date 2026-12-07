@@ -1,6 +1,16 @@
 
 from langchain_openai import ChatOpenAI
-from langchain_classic.retrievers import EnsembleRetriever
+from langchain_classic.retrievers import (
+    ContextualCompressionRetriever,
+    EnsembleRetriever,
+)
+from langchain_classic.retrievers.document_compressors import (
+    CrossEncoderReranker,
+)
+from langchain_community.retrievers import BM25Retriever
+from langchain_community.cross_encoders import HuggingFaceCrossEncoder
+from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_community.vectorstores import FAISS
 import os
 
 # ChatOpenAI generates answers; os reads API credentials from deployment environment variables.
